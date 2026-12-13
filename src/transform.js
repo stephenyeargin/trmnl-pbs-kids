@@ -1,33 +1,14 @@
 function transform(input) {
-  const source0 = input?.IDX_0 || {};
-  const source1 = input?.IDX_1 || {};
-  const selectedShowId = input?.trmnl?.plugin_settings?.custom_fields_values?.pbs_kids_show_id;
-  const matchingShow = (source1.data || []).find((show) => show?.slug === selectedShowId);
+  const videos = input?.data?.mediaManagerVideoSearch || [];
 
   return {
-    IDX_0: {
-      errorType: source0.errorType,
-      errorMessage: source0.errorMessage,
-      items: (source0.items || []).map((item) => ({
-        title: item?.title,
-        description: item?.description,
-        premiered_on: item?.premiered_on,
-        images: {
-          "kids-mezzannine-16x9": {
-            url: item?.images?.["kids-mezzannine-16x9"]?.url,
-          },
-        },
-      })),
-    },
-    IDX_1: {
-      data: matchingShow
-        ? [
-            {
-              slug: matchingShow.slug,
-              title: matchingShow.title,
-            },
-          ]
-        : [],
-    },
+    error: input?.errors?.[0]?.message,
+    show_title: videos[0]?.show_title,
+    items: videos.map((video) => ({
+      title: video?.title,
+      description: video?.description_short,
+      premiered_on: video?.premiered_on,
+      image_url: (video?.images || []).find((image) => image?.profile === "asset-kids-mezzanine1-16x9")?.image,
+    })),
   };
 }

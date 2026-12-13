@@ -1,13 +1,8 @@
-{% assign items = IDX_0.items %}
-{% assign show_id = trmnl.plugin_settings.custom_fields_values.pbs_kids_show_id %}
-{% assign show = IDX_1.data | where: 'slug', show_id %}
-{% assign show_title = show.first.title %}
-
 {% template error_or_empty %}
-{% if IDX_0.errorType and IDX_0.errorMessage %}
+{% if error %}
   <div>
-    <div class="title">{{ IDX_0.errorType }}</div>
-    <div class="description clamp--none">{{ IDX_0.errorMessage }}</div>
+    <div class="title">Error</div>
+    <div class="description clamp--none">{{ error }}</div>
   </div>
 {% endif %}
 {% if items.size == 0 %}

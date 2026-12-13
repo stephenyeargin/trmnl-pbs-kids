@@ -19,11 +19,12 @@ The show options in `src/settings.yml` can be automatically updated using the in
 ```
 
 This script:
-1. Fetches the latest show data from `https://producerplayer.services.pbskids.org/show-tracking`
-2. Creates a backup of the current `settings.yml` file
-3. Updates the `pbs_kids_show_id` field options with the latest shows as key-value pairs (`title: slug`)
-4. Sorts shows alphabetically by title
-5. Saves the updated settings
+1. Fetches the show list from the PBS Kids GraphQL API (`https://graph.services.pbskids.org/`)
+2. Drops shows that have no public full episodes
+3. Creates a backup of the current `settings.yml` file
+4. Updates the `pbs_kids_show_id` field options with the remaining shows as key-value pairs (`title: slug`)
+5. Sorts shows alphabetically by title
+6. Saves the updated settings
 
 The script automatically creates a timestamped backup of the original settings file before making changes. Backups are stored in the same directory as the settings file with the format `settings.yml.backup.YYYYMMDD_HHMMSS`.
 

@@ -1,5 +1,5 @@
 <div class="layout layout--row">
-  {% render "error_or_empty" with IDX_0: IDX_0, items: items %}
+  {% render "error_or_empty" with error: error, items: items %}
   <div class="columns"
     data-overflow-max-height="210"
     data-overflow-max-cols="3"
@@ -11,7 +11,7 @@
       <div class="item">
         <div class="meta"></div>
         <div class="content">
-          <img src="{{ item.images.kids-mezzannine-16x9.url }}" class="image image-dither w--full mb--1" />
+          <img src="{{ item.image_url }}" class="image image-dither w--full mb--1" />
           <div class="label label--small lg:label--base">
             {{ item.premiered_on | date: '%-m/%-d/%Y' }}
           </div>

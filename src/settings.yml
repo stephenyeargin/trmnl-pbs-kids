@@ -6,9 +6,7 @@ static_data: ''
 polling_verb: get
 framework_version: latest
 serverless_language: node
-polling_url: |
-  https://producerplayer.services.pbskids.org/show-list/?available=public&shows={{ pbs_kids_show_id }}&sort=-encored_on&type=full_length&page=1
-  https://producerplayer.services.pbskids.org/show-tracking
+polling_url: https://graph.services.pbskids.org/?query=%7BmediaManagerVideoSearch(available%3A%22public%22%2CshowSlug%3A%22{{pbs_kids_show_id}}%22%2Csort%3A%22-encored_on%22%2Ctype%3A%22full_length%22%2CpageSize%3A10)%7Btitle%20show_title%20description_short%20premiered_on%20images%7Bimage%20profile%7D%7D%7D
 polling_headers: content-type=application/json
 polling_body: 
 id: 110655
@@ -31,14 +29,11 @@ custom_fields:
   - America's Awesome Kids: americas-awesome-kids
   - Arthur: arthur
   - Brambletown: brambletown
-  - 'CET Parents ': cet-parents
-  - CET/ThinkTV Education: cetthinktv-education
   - Carl the Collector: carl-the-collector
+  - Carnival of the Animals: carnival-of-the-animals
   - City Island: city-island
   - Clifford the Big Red Dog: clifford-big-red-dog
-  - Clifford's Puppy Days: cliffords-puppy-days
   - Count on June Bug!: count-on-june-bug
-  - Crafts for Kids: crafts-kids
   - Curious George: curious-george
   - Cyberchase: cyberchase
   - Daniel Tiger's Neighborhood: daniel-tigers-neighborhood
@@ -47,20 +42,12 @@ custom_fields:
   - Donkey Hodie: donkey-hodie
   - Dot's Spot: dots-spot
   - Elinor Wonders Why: elinor-wonders-why
-  - FETCH! with Ruff Ruffman: fetch-with-ruff-ruffman
-  - Family Math: family-math
-  - Family Math en Español: family-math-en-espanol
-  - Fizzy's Lunch Lab: fizzys-lunch-lab
   - Hero Elementary: hero-elementary
-  - Jamming On the Job: jamming-on-the-job
+  - Jamming on the Job: jamming-on-the-job
   - Jelly, Ben & Pogo: jelly-ben-pogo
   - Keyshawn Solves It: keyshawn-solves-it
   - Let's Go Luna!: lets-go-luna
-  - Let's Talk: lets-talk
-  - Literacy Tips For All Ages: literacy-tips-all-ages
   - Lyla in the Loop: lyla-loop
-  - Mecha Builders: mecha-builders
-  - Meet the Helpers: meet-helpers
   - Mega Wow: mega-wow
   - Milo: milo
   - Mister Rogers' Neighborhood: mister-rogers
@@ -68,52 +55,41 @@ custom_fields:
   - Mystery League: mystery-league-pbs-kids
   - Nature Cat: nature-cat
   - Odd Squad: odd-squad
-  - OddTube: odd-tube
+  - Odd Squad Gaming Unit: odd-squad-gaming-unit
   - Oh Noah!: oh-noah
   - PBS KIDS: pbs-kids
   - PBS KIDS Read: pbs-kids-read
   - PBS KIDS Rocks!: pbs-kids-rocks
   - PBS KIDS Talk About: pbs-kids-talk-about
-  - 'PBS KIDS: Activity Challenge': pbs-kids-activity-challenge
-  - 'PBS KIDS: Get Moving': pbs-kids-get-moving
-  - PBS Western Reserve Educational Productions: western-reserve-public-media-educational-productions
-  - Parent Hacks: parent-hacks
-  - Parentalogic: parentalogic
-  - Parenting Minutes: parenting-minutes
   - Peg + Cat: peg
   - Phoebe & Jay: phoebe-jay
   - Pinkalicious & Peterrific: pinkalicious-and-peterrific
   - Plum Landing: plum-landing
-  - Ready Jet Go: ready-jet-go
-  - Rocket Saves the Day: rocket-saves-the-day
+  - Ready Jet Go!: ready-jet-go
+  - Rocket Saves The Day: rocket-saves-the-day
   - Rosie's Rules: rosies-rules
   - 'Ruff Ruffman: Humble Media Genius': ruff-ruffman-humble-media-genius
-  - SUPER WHY!: super-why
   - SciGirls: scigirls
   - Scribbles and Ink: scribbles-and-ink
   - Search It Up!: search-it-up
   - Sesame Street: sesame-street
   - Sid the Science Kid: sid-science-kid
+  - Super Why!: super-why
   - Super Why's Comic Book Adventures: super-whys-comic-book-adventures
   - Team Hamster! & Ruff Ruffman: ruff-ruffman-show
   - The Cat in the Hat: cat-in-the-hat
-  - The Not-Too-Late Show with Elmo: not-too-late-show-elmo
+  - The Day You Begin: the-day-you-begin
   - Through the Woods: through-woods
   - Tiny Time Travel: tiny-time-travel
   - Together We Can: together-we-can
-  - WOSU Specials: wosu-specials
   - Weather Hunters: weather-hunters
   - What Can You Become?: what-can-you-become
-  - What's Good?: whats-good
   - Wild Kratts: wild-kratts
-  - Word World: word-world
-  - Word of the Week: word-of-the-week
   - WordGirl: wordgirl
+  - WordWorld: word-world
   - Work It Out Wombats!: work-it-out-wombats
-  - Wowsabout: wowsabout
+  - Wowsabout!: wowsabout
   - Xavier Riddle and the Secret Museum: xavier-riddle-and-secret-museum
-  - You, Me, Community: you-me-community
-  - 'iQ: smartparent': iq-smartparent
 name: PBS Kids
 description: Newest episodes for a chosen show
 refresh_interval: 1440

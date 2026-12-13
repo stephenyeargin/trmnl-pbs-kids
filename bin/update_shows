@@ -7,23 +7,39 @@ require 'yaml'
 require 'fileutils'
 
 # Configuration
-API_URL = 'https://producerplayer.services.pbskids.org/show-tracking'
+API_URL = 'https://graph.services.pbskids.org/'
 SETTINGS_FILE = File.join(File.dirname(__FILE__), '..', 'src', 'settings.yml')
 
-def fetch_show_data
-  puts "Fetching show data from PBS Kids API..."
-  
-  uri = URI(API_URL)
-  response = Net::HTTP.get_response(uri)
-  
+def graphql(query)
+  response = Net::HTTP.post(URI(API_URL), { query: query }.to_json, 'Content-Type' => 'application/json')
+
   unless response.is_a?(Net::HTTPSuccess)
     puts "Error: Failed to fetch data from API. Status: #{response.code}"
     exit 1
   end
-  
-  JSON.parse(response.body)
-rescue JSON::ParserError => e
-  puts "Error: Failed to parse JSON response - #{e.message}"
+
+  JSON.parse(response.body).fetch('data')
+end
+
+# Only keep shows that currently have at least one public full episode
+def fetch_show_data
+  puts "Fetching show data from PBS Kids API..."
+
+  shows = graphql('{ pbsKidsShows { title mediaManagerSlug } }')['pbsKidsShows']
+    .select { |show| show['mediaManagerSlug'].to_s != '' }
+    .uniq { |show| show['mediaManagerSlug'] }
+  puts "Found #{shows.length} shows, checking for full episodes..."
+
+  checks = shows.each_with_index.map do |show, i|
+    %(s#{i}: mediaManagerVideoSearch(available: "public", showSlug: #{show['mediaManagerSlug'].to_json}, type: "full_length", pageSize: 1) { id })
+  end
+  results = graphql("{ #{checks.join(' ')} }")
+
+  shows.each_with_index
+    .select { |_, i| results["s#{i}"]&.any? }
+    .map { |show, _| { 'title' => show['title'].strip, 'slug' => show['mediaManagerSlug'] } }
+rescue JSON::ParserError, KeyError => e
+  puts "Error: Failed to parse API response - #{e.message}"
   exit 1
 rescue StandardError => e
   puts "Error: Failed to fetch data - #{e.message}"
@@ -98,7 +114,7 @@ def main
   
   # Fetch latest show data
   shows = fetch_show_data
-  puts "Found #{shows.length} shows"
+  puts "Found #{shows.length} shows with full episodes"
   
   # Load current settings
   settings = load_settings
